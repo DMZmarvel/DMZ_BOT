@@ -13,7 +13,7 @@ client = OpenAI(api_key=OPEN_AI_API_KEY)
 # Upload file
 # --------------------------------------------------------------
 def upload_file(path):
-    # Upload a file with an "assistants" purpose
+   
     file = client.files.create(file=open(path, "rb"), purpose="assistants")
     return file
 
@@ -61,7 +61,7 @@ def generate_response(message_body, wa_id, name):
     # Check if there is already a thread_id for the wa_id
     thread_id = check_if_thread_exists(wa_id)
 
-    # If a thread doesn't exist, create one and store it
+    # If not, create a new thread
     if thread_id is None:
         print(f"Creating new thread for {name} with wa_id {wa_id}")
         thread = client.beta.threads.create()
